@@ -1,7 +1,7 @@
 {
   "name": "dsh-workspace-sidebar",
   "version": "0.1.0",
-  "description": "DSH web plugin: right-side workspace sidebar (file tree, git diff, commit history, @file mention).",
+  "description": "DSH Web 插件：右侧工作区侧边栏（文件树 / git 差异 / 提交历史 / @文件 引用）",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
