@@ -14,11 +14,11 @@ DSH Web 右侧工作区侧边栏：文件树 / git 差异 / 提交历史 / `@文
 
 ### 文件（目录树 + 富文本预览）
 
-![文件](docs/files.png)
+![alt text](image.png)
 
 ### 差异（M / D / U 变更列表）
 
-![差异](docs/diff.png)
+![alt text](image-1.png)
 
 ## 安装
 
