@@ -14,7 +14,7 @@ DSH Web 右侧工作区侧边栏：文件树 / git 差异 / 提交历史 / `@文
 
 ```bash
 # 从 GitHub
-dsh plugin --profile web add github:<用户名>/dsh-workspace-sidebar
+dsh plugin --profile web add github:pang123hui/dsh-workspace-sidebar
 
 # 从 npm（发布后）
 dsh plugin --profile web add dsh-workspace-sidebar
