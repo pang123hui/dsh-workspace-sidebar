@@ -1,0 +1,13 @@
+# dsh-workspace-sidebar bundle patch
+#
+# Published as the `dsh.bundle.patch` layer. Installed via:
+#
+#   dsh plugin --profile <name> add dsh-workspace-sidebar
+#   dsh plugin --profile <name> add github:<user>/<repo>
+#
+# the CLI reconciles `dsh.profile.bundles` against the installed package and,
+# seeing this declaration, appends the plugin row below. No profile file edits
+# needed.
+- insert:
+    - id: workspace-sidebar
+      name: 'dsh-workspace-sidebar'
