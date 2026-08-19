@@ -8,6 +8,20 @@
 # the CLI reconciles `dsh.profile.bundles` against the installed package and,
 # seeing this declaration, appends the plugin row below. No profile file edits
 # needed.
+#
+# Aggregate double-mount guard (aligned with dsh-better-sidebar PR #200):
+# aggregate bundles (e.g. @linxin666/dsh-web-ui-all) may already mount this
+# package under their own entry id. Two mounts register /wspan/api twice and
+# fail the whole plugin tree at boot ("duplicate prefix route"). The `!!js`
+# disabled expression backs THIS row off when another *enabled* entry already
+# mounts `dsh-workspace-sidebar`; the aggregate instance then owns the
+# sidebar. The loader evaluates it when this row is processed (entry-list
+# order, only rows before this one are visible), so the aggregate bundle must
+# precede this one in `dsh.profile.bundles` — the standard install order,
+# since `dsh plugin add` appends new bundles last. The reverse order (this
+# bundle before the aggregate) is a known limitation. Same-id manual
+# duplicates still fail loudly at the loader as before.
 - insert:
     - id: workspace-sidebar
       name: 'dsh-workspace-sidebar'
+      disabled: !!js "[...ctx.loader.entries()].some((e) => e.options.name === 'dsh-workspace-sidebar' && e.options.id !== 'workspace-sidebar' && !e.disabled)"
